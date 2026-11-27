@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output & caches
+dist/
+.vite/
+*.tsbuildinfo
+
+# Local legacy backup (preserved in git history)
+legacy-backup/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local

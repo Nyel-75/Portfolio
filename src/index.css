@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+:root {
+  --ink-void: #0b0a0c;
+  --ink-deep: #121014;
+  --lacquer: #19151a;
+  --lacquer-elevated: #221c22;
+  --xuan-ivory: #f5ede0;
+  --xuan-muted: #b8aa97;
+  --xuan-dim: #8a7c6b;
+  --cinnabar: #c8322b;
+  --cinnabar-bright: #e4473e;
+  --imperial-gold: #d4af37;
+  --imperial-gold-soft: #e9cf7c;
+  --jade: #699b87;
+  --border-gold: rgba(212, 175, 55, 0.22);
+  --border-crimson: rgba(200, 50, 43, 0.35);
+
+  --font-display: "Cinzel", "Noto Serif SC", serif;
+  --font-editorial: "Cormorant Garamond", "Noto Serif SC", serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-hanzi: "Noto Serif SC", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ink-void);
+    color: var(--xuan-ivory);
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--ink-void);
+    color: var(--xuan-ivory);
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.font-hanzi {
+  font-family: var(--font-hanzi);
+}
+
+/* Subtle Xuan paper & sumi ink film grain */
+.ink-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Traditional Chinese silk lattice subtle pattern */
+.bg-lattice {
+  background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Lacquer scroll panel card */
+.scroll-panel {
+  background: linear-gradient(
+    165deg,
+    rgba(28, 22, 27, 0.92) 0%,
+    rgba(16, 13, 17, 0.96) 100%
+  );
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(233, 207, 124, 0.12);
+}
+
+.scroll-panel-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.scroll-panel-hover:hover {
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow:
+    0 24px 60px -18px rgba(0, 0, 0, 0.92),
+    0 0 28px -10px rgba(200, 50, 43, 0.28),
+    inset 0 1px 0 rgba(233, 207, 124, 0.25);
+}
+
+/* Hanko red seal shadow & organic ink texture */
+.hanko-seal {
+  background: linear-gradient(145deg, #d63a32 0%, #a8221c 100%);
+  box-shadow:
+    0 0 0 1px rgba(245, 237, 224, 0.22) inset,
+    0 6px 20px rgba(200, 50, 43, 0.4);
+}
+
+/* Gold shimmer text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f6e2a5 0%, #d4af37 48%, #b38728 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Lantern gentle sway */
+@keyframes lanternSway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+.animate-lantern {
+  transform-origin: top center;
+  animation: lanternSway 5.5s ease-in-out infinite;
+}
+
+.animate-lantern-slow {
+  transform-origin: top center;
+  animation: lanternSway 7s ease-in-out infinite reverse;
+}
+
+/* Gentle mist drift */
+@keyframes mistDrift {
+  0%,
+  100% {
+    transform: translateX(-2%);
+  }
+  50% {
+    transform: translateX(2%);
+  }
+}
+
+.animate-mist {
+  animation: mistDrift 18s ease-in-out infinite;
+}
+
+/* Custom crimson-gold scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0a0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c8322b 0%, #8f6b20 100%);
+  border-radius: 999px;
+  border: 2px solid #0b0a0c;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #e4473e 0%, #d4af37 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-lantern,
+  .animate-lantern-slow,
+  .animate-mist {
+    animation: none !important;
+  }
+}
